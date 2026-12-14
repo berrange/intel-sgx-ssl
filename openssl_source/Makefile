@@ -37,9 +37,9 @@ FIPSMODULE:=fips.so
 FIPSMODULECONF:=fipsmodule.cnf
 LIBDIR := lib64
 
-OPENSSL_VERSION := $(shell ls *3.1.*.tar.gz 2>/dev/null | sort -V | tail -1 | sed -s -- 's/\.tar\.gz$$//')
+OPENSSL_VERSION := $(shell ls *3.5.*.tar.gz 2>/dev/null | sort -V | tail -1 | sed -s -- 's/\.tar\.gz$$//')
 ifeq ($(OPENSSL_VERSION),)
-    $(info No matching OpenSSL 3.1 tarball found for FIPS provider support.)
+    $(info No matching OpenSSL 3.5 tarball found for FIPS provider support.)
 else
     $(info Found OpenSSL version $(OPENSSL_VERSION) for FIPS provider support.)
     OSSL_FIPS_SOURCE_DIR := $(CURDIR)/$(OPENSSL_VERSION)-source-fips
